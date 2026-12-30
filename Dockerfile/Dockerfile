@@ -3,5 +3,4 @@ RUN apt-get update && apt-get install -y icecast2 && rm -rf /etc/icecast2/icecas
 COPY icecast.xml/icecast.xml /etc/icecast2/icecast.xml
 RUN chown icecast2:icecast /etc/icecast2/icecast.xml
 USER icecast2
-EXPOSE 8000
-CMD ["icecast", "-c", "/etc/icecast2/icecast.xml"]
+CMD sh -c "sed -i \"s|<port>8000</port>|<port>${PORT:-8000}</port>|\" /etc/icecast2/icecast.xml && exec icecast -c /etc/icecast2/icecast.xml -n"
