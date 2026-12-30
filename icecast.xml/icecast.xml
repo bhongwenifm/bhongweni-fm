@@ -1,0 +1,49 @@
+<icecast>
+    <location>South Africa</location>
+    <admin>hollysplesh@gmail.com</admin>
+    <hostname>localhost</hostname>
+    <limits>
+        <clients>100</clients>
+        <sources>2</sources>
+        <queue-size>524288</queue-size>
+        <client-timeout>30</client-timeout>
+        <header-timeout>15</header-timeout>
+        <source-timeout>10</source-timeout>
+    </limits>
+    <authentication>
+        <source-password>bhongweni123</source-password>
+        <relay-password>bhongweni123</relay-password>
+        <admin-user>admin</admin-user>
+        <admin-password>bhongweni-admin123</admin-password>
+    </authentication>
+    <listen-socket>
+        <port>8000</port>
+    </listen-socket>
+    <mount>
+        <mount-name>/stream</mount-name>
+        <username>source</username>
+        <password>bhongweni123</password>
+        <max-listeners>100</max-listeners>
+        <public>1</public>
+        <stream-name>Bhongweni FM</stream-name>
+        <stream-description>Hibiscus Coast Community Radio</stream-description>
+        <stream-url>https://github.com/bhongwenifm</stream-url>
+        <stream-genre>Afro, Gospel, Maskandi, Talk</stream-genre>
+    </mount>
+    <fileserve>1</fileserve>
+    <paths>
+        <basedir>/usr/share/icecast2</basedir>
+        <logdir>/var/log/icecast2</logdir>
+        <webroot>/usr/share/icecast2/web</webroot>
+        <adminroot>/usr/share/icecast2/admin</adminroot>
+        <pidfile>/var/run/icecast2/icecast.pid</pidfile>
+    </paths>
+    <logging>
+        <accesslog>access.log</accesslog>
+        <errorlog>error.log</errorlog>
+        <loglevel>3</loglevel>
+    </logging>
+    <security>
+        <chroot>0</chroot>
+    </security>
+</icecast>
